@@ -1,0 +1,39 @@
+Project: 09-chatbot-memory
+Python 3.14.6
+Command: python -B -m unittest discover -v
+test_ask_never_auto_stores (test_memory_bot.MemoryTests.test_ask_never_auto_stores) ... ok
+test_context_exact_bound_including_serialization (test_memory_bot.MemoryTests.test_context_exact_bound_including_serialization) ... ok
+test_context_skips_oversized_ranked_entry (test_memory_bot.MemoryTests.test_context_skips_oversized_ranked_entry) ... ok
+test_forget_and_clear_scoped (test_memory_bot.MemoryTests.test_forget_and_clear_scoped) ... ok
+test_model_failure_falls_back (test_memory_bot.MemoryTests.test_model_failure_falls_back) ... ok
+test_model_receives_only_selected_scope_bounded_context (test_memory_bot.MemoryTests.test_model_receives_only_selected_scope_bounded_context) ... ok
+test_private_bypasses_memory_and_model (test_memory_bot.MemoryTests.test_private_bypasses_memory_and_model) ... ok
+test_private_cli_does_not_create_db (test_memory_bot.MemoryTests.test_private_cli_does_not_create_db) ... ok
+test_reopen_persists_and_deletion_remains (test_memory_bot.MemoryTests.test_reopen_persists_and_deletion_remains) ... ok
+test_retrieval_rank_overlap_then_newest (test_memory_bot.MemoryTests.test_retrieval_rank_overlap_then_newest) ... ok
+test_scope_isolation_and_lookup (test_memory_bot.MemoryTests.test_scope_isolation_and_lookup) ... ok
+test_unmatched_returns_no_evidence (test_memory_bot.MemoryTests.test_unmatched_returns_no_evidence) ... ok
+test_validation (test_memory_bot.MemoryTests.test_validation) ... ok
+test_mock_response_contract_and_json_request (test_memory_bot.TransportTests.test_mock_response_contract_and_json_request) ... ok
+test_public_endpoint_rejected (test_memory_bot.TransportTests.test_public_endpoint_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.592s
+
+OK
+TEST EXIT CODE: 0
+Command: python -B memory_bot.py demo
+Reopened DB, Alice retrieval:
+{"answer": "Matching saved memories:\n{\"id\": 1, \"text\": \"My favorite coffee is oat latte.\"}", "context_chars": 53, "memory_ids": [1], "mode": "offline"}
+Bob isolated:
+{"answer": "Matching saved memories:\n{\"id\": 3, \"text\": \"My favorite coffee is espresso.\"}", "context_chars": 52, "memory_ids": [3], "mode": "offline"}
+Tiny context budget:
+{"answer": "No matching saved memories. Use remember to opt in.", "context_chars": 0, "memory_ids": [], "mode": "offline"}
+Private mode:
+{"answer": "Private mode: no saved memories or model used.", "context_chars": 0, "memory_ids": [], "mode": "private"}
+Cross-scope forget: False
+Alice forget: True
+{"answer": "No matching saved memories. Use remember to opt in.", "context_chars": 0, "memory_ids": [], "mode": "offline"}
+Alice clear: 1
+Remaining Alice: 0 | Bob: 1
+DEMO EXIT CODE: 0
