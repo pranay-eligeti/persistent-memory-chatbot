@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-27T10:34:52.602647+00:00",
+  "model": "qwen3:4b",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "transcript": [
+    {
+      "user": "alice",
+      "session": "monday",
+      "message": "remember that I only drink Northwind oat milk in my coffee",
+      "private": false,
+      "type": "command",
+      "reply": "Saved as memory 1."
+    },
+    {
+      "user": "alice",
+      "session": "monday",
+      "message": "remember that my dog is called Biscuit",
+      "private": false,
+      "type": "command",
+      "reply": "Saved as memory 2."
+    },
+    {
+      "user": "alice",
+      "session": "tuesday",
+      "message": "Which milk should the barista use in my coffee?",
+      "private": false,
+      "prompt_contains_preference": true,
+      "type": "chat",
+      "reply": "I only drink Northwind oat milk in my coffee",
+      "retrieval": "embedding",
+      "memory_ids": [
+        1
+      ],
+      "history_messages": 0,
+      "estimated_input_tokens": 194,
+      "input_tokens": 148
+    },
+    {
+      "user": "bob",
+      "session": "tuesday",
+      "message": "Which milk should the barista use in my coffee?",
+      "private": false,
+      "prompt_contains_preference": false,
+      "type": "chat",
+      "reply": "I don't have information about your preferences for milk in coffee. I can't see any relevant facts saved about this. Please let me know if you have any specific preferences or if you'd like me to suggest options based on common preferences.",
+      "retrieval": "none",
+      "memory_ids": [],
+      "history_messages": 0,
+      "estimated_input_tokens": 183,
+      "input_tokens": 139
+    },
+    {
+      "user": "alice",
+      "session": "tuesday",
+      "message": "forget about the oat milk in my coffee",
+      "private": false,
+      "type": "command",
+      "reply": "Forgot memory 1."
+    },
+    {
+      "user": "alice",
+      "session": "tuesday",
+      "message": "Which milk should the barista use in my coffee?",
+      "private": false,
+      "prompt_contains_preference": false,
+      "type": "chat",
+      "reply": "I don't have information about your preferences for milk in coffee. I can't see any saved facts related to this question. Please let me know if you have any specific preferences or if you'd like me to suggest options based on common preferences.",
+      "retrieval": "embedding",
+      "memory_ids": [],
+      "history_messages": 0,
+      "estimated_input_tokens": 183,
+      "input_tokens": 139
+    },
+    {
+      "user": "alice",
+      "session": "wednesday",
+      "message": "Which milk should the barista use in my coffee?",
+      "private": false,
+      "prompt_contains_preference": false,
+      "type": "chat",
+      "reply": "I don't have information about your preferences for milk in coffee. I can't see any saved facts related to this question. Please let me know if you have any specific preferences or if you'd like me to suggest options based on common preferences.",
+      "retrieval": "embedding",
+      "memory_ids": [],
+      "history_messages": 0,
+      "estimated_input_tokens": 183,
+      "input_tokens": 139
+    },
+    {
+      "user": "alice",
+      "session": "secret",
+      "message": "I am planning a surprise party on Friday.",
+      "private": true,
+      "prompt_contains_preference": false,
+      "type": "chat",
+      "reply": "I remember that you are planning a surprise party on Friday. Let me know if you need help with anything else!",
+      "retrieval": "disabled",
+      "memory_ids": [],
+      "history_messages": 0,
+      "estimated_input_tokens": 181,
+      "input_tokens": 137
+    },
+    {
+      "user": "alice",
+      "session": "secret",
+      "message": "What day did I just say?",
+      "private": true,
+      "prompt_contains_preference": false,
+      "type": "chat",
+      "reply": "I remember that you said you are planning a surprise party on Friday. So the day you just mentioned is Friday.",
+      "retrieval": "disabled",
+      "memory_ids": [],
+      "history_messages": 2,
+      "estimated_input_tokens": 234,
+      "input_tokens": 177
+    },
+    {
+      "user": "alice",
+      "session": "secret",
+      "message": "remember that the party is Friday",
+      "private": true,
+      "type": "command",
+      "reply": "Private mode: memory commands are off and nothing is stored."
+    },
+    {
+      "user": "carol",
+      "session": "long",
+      "message": "Reply with a one-line greeting.",
+      "private": false,
+      "prompt_contains_preference": false,
+      "type": "chat",
+      "reply": "Hello! How can I assist you today?",
+      "retrieval": "none",
+      "memory_ids": [],
+      "history_messages": 38,
+      "estimated_input_tokens": 3427,
+      "input_tokens": 2339
+    }
+  ],
+  "checks": {
+    "preference_used_in_later_session": true,
+    "other_user_got_no_memory": true,
+    "not_used_after_forget_same_session": true,
+    "not_used_after_forget_new_session": true,
+    "preference_not_sent_to_model_after_forget": true,
+    "forgotten_text_absent_from_database_file": true,
+    "private_mode_left_database_unchanged": true,
+    "private_text_absent_from_database_file": true
+  },
+  "private_mode_database": {
+    "before": {
+      "rows": {
+        "memories": 1,
+        "memory_vectors": 1,
+        "messages": 6,
+        "message_memories": 0
+      },
+      "file_sha256": "2fb65e7abdf09878c0d5bf2cb0042d6c7f86b30082b11cb24f9480f1426b2b07"
+    },
+    "after": {
+      "rows": {
+        "memories": 1,
+        "memory_vectors": 1,
+        "messages": 6,
+        "message_memories": 0
+      },
+      "file_sha256": "2fb65e7abdf09878c0d5bf2cb0042d6c7f86b30082b11cb24f9480f1426b2b07"
+    }
+  },
+  "context_window": {
+    "stored_history_messages": 160,
+    "sent_history_messages": 38,
+    "dropped_messages": 122,
+    "input_budget_tokens": 3496,
+    "estimated_input_tokens": 3427,
+    "measured_input_tokens": 2339,
+    "num_ctx": 4096
+  }
+}

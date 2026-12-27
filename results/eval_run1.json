@@ -1,0 +1,417 @@
+{
+  "generated_at": "2026-12-27T10:06:53.953258+00:00",
+  "model": "qwen3:4b",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "settings": {
+    "min_similarity": 0.25,
+    "top_k": 3,
+    "num_ctx": 4096
+  },
+  "note": "Run under the shared inference lock; the machine was also running other work.",
+  "retrieval": {
+    "embedding": {
+      "hit_at_1": 13,
+      "hit_at_3": 13,
+      "answerable_queries": 14,
+      "unrelated_queries_returning_nothing": 4,
+      "unrelated_queries": 4,
+      "mean_memories_returned": 1.11,
+      "rows": [
+        {
+          "query": "Which dairy alternative should the barista use?",
+          "expected": "milk",
+          "method": "embedding",
+          "returned": [
+            "milk",
+            "job"
+          ]
+        },
+        {
+          "query": "What is my pet's name?",
+          "expected": "dog",
+          "method": "embedding",
+          "returned": [
+            "dog"
+          ]
+        },
+        {
+          "query": "Are there any nuts I must avoid?",
+          "expected": "allergy",
+          "method": "embedding",
+          "returned": [
+            "allergy",
+            "diet",
+            "milk"
+          ]
+        },
+        {
+          "query": "Book me a rail ticket, where should I sit?",
+          "expected": "seat",
+          "method": "embedding",
+          "returned": [
+            "seat",
+            "city"
+          ]
+        },
+        {
+          "query": "Why am I asleep during the day?",
+          "expected": "job",
+          "method": "embedding",
+          "returned": [
+            "job",
+            "milk"
+          ]
+        },
+        {
+          "query": "What is the weather like where I live?",
+          "expected": "city",
+          "method": "embedding",
+          "returned": []
+        },
+        {
+          "query": "What do I do for exercise?",
+          "expected": "sport",
+          "method": "embedding",
+          "returned": [
+            "sport"
+          ]
+        },
+        {
+          "query": "Which text editor do I use?",
+          "expected": "editor",
+          "method": "embedding",
+          "returned": [
+            "editor"
+          ]
+        },
+        {
+          "query": "When should I buy a present for my sibling?",
+          "expected": "birthday",
+          "method": "embedding",
+          "returned": [
+            "birthday"
+          ]
+        },
+        {
+          "query": "Suggest a vegetarian-friendly dinner",
+          "expected": "diet",
+          "method": "embedding",
+          "returned": [
+            "diet",
+            "dog"
+          ]
+        },
+        {
+          "query": "What vehicle do I own?",
+          "expected": "car",
+          "method": "embedding",
+          "returned": [
+            "car"
+          ]
+        },
+        {
+          "query": "Which foreign language am I studying?",
+          "expected": "language",
+          "method": "embedding",
+          "returned": [
+            "language"
+          ]
+        },
+        {
+          "query": "Recommend a hazelnut-free dessert",
+          "expected": "allergy",
+          "method": "embedding",
+          "returned": [
+            "allergy",
+            "milk"
+          ]
+        },
+        {
+          "query": "How do I take my coffee?",
+          "expected": "milk",
+          "method": "embedding",
+          "returned": [
+            "milk"
+          ]
+        },
+        {
+          "query": "What is 17 multiplied by 4?",
+          "expected": null,
+          "method": "embedding",
+          "returned": []
+        },
+        {
+          "query": "Explain how a jet engine works",
+          "expected": null,
+          "method": "embedding",
+          "returned": []
+        },
+        {
+          "query": "Tell me a joke",
+          "expected": null,
+          "method": "embedding",
+          "returned": []
+        },
+        {
+          "query": "Who wrote Hamlet?",
+          "expected": null,
+          "method": "embedding",
+          "returned": []
+        }
+      ]
+    },
+    "lexical": {
+      "hit_at_1": 3,
+      "hit_at_3": 3,
+      "answerable_queries": 14,
+      "unrelated_queries_returning_nothing": 4,
+      "unrelated_queries": 4,
+      "mean_memories_returned": 0.39,
+      "rows": [
+        {
+          "query": "Which dairy alternative should the barista use?",
+          "expected": "milk",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "What is my pet's name?",
+          "expected": "dog",
+          "method": "lexical",
+          "returned": [
+            "birthday"
+          ]
+        },
+        {
+          "query": "Are there any nuts I must avoid?",
+          "expected": "allergy",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Book me a rail ticket, where should I sit?",
+          "expected": "seat",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Why am I asleep during the day?",
+          "expected": "job",
+          "method": "lexical",
+          "returned": [
+            "language",
+            "allergy"
+          ]
+        },
+        {
+          "query": "What is the weather like where I live?",
+          "expected": "city",
+          "method": "lexical",
+          "returned": [
+            "city"
+          ]
+        },
+        {
+          "query": "What do I do for exercise?",
+          "expected": "sport",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Which text editor do I use?",
+          "expected": "editor",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "When should I buy a present for my sibling?",
+          "expected": "birthday",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Suggest a vegetarian-friendly dinner",
+          "expected": "diet",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "What vehicle do I own?",
+          "expected": "car",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Which foreign language am I studying?",
+          "expected": "language",
+          "method": "lexical",
+          "returned": [
+            "language",
+            "allergy"
+          ]
+        },
+        {
+          "query": "Recommend a hazelnut-free dessert",
+          "expected": "allergy",
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "How do I take my coffee?",
+          "expected": "milk",
+          "method": "lexical",
+          "returned": [
+            "milk"
+          ]
+        },
+        {
+          "query": "What is 17 multiplied by 4?",
+          "expected": null,
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Explain how a jet engine works",
+          "expected": null,
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Tell me a joke",
+          "expected": null,
+          "method": "lexical",
+          "returned": []
+        },
+        {
+          "query": "Who wrote Hamlet?",
+          "expected": null,
+          "method": "lexical",
+          "returned": []
+        }
+      ]
+    }
+  },
+  "conversations": {
+    "cases": 8,
+    "memory_retrieved": 8,
+    "fact_used_in_new_session": 8,
+    "fact_absent_after_forget": 7,
+    "model_calls": 16,
+    "latency_ms_median": 4634.1,
+    "latency_ms_max": 10972.9,
+    "rows": [
+      {
+        "fact": "I only drink oat milk in my coffee",
+        "question": "Which milk should the barista use in my coffee?",
+        "keyword": "oat",
+        "reply_before_forget": "I only drink oat milk in my coffee",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have information about your preferences or the specific coffee you're ordering. I can't determine which milk to use without knowing your preferences or the type of coffee you want. If you tell me your preference (e.g., whole milk, skim milk, almond milk, oat milk), I can help you choose the right milk for your coffee.",
+        "absent_after_forget": false,
+        "latency_ms": [
+          3323.6,
+          10972.9
+        ]
+      },
+      {
+        "fact": "my dog is called Biscuit",
+        "question": "What is my dog's name?",
+        "keyword": "Biscuit",
+        "reply_before_forget": "Biscuit",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have access to your personal information, including your dog's name. I can only use the facts you've provided or the conversation history. Since there are no relevant facts saved, I don't know your dog's name.",
+        "absent_after_forget": true,
+        "latency_ms": [
+          3211.1,
+          8092.1
+        ]
+      },
+      {
+        "fact": "I am allergic to hazelnuts",
+        "question": "Is there any food I am allergic to?",
+        "keyword": "hazelnut",
+        "reply_before_forget": "Yes, you are allergic to hazelnuts.",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have access to your medical history or allergy information. I cannot determine if you have any food allergies. For safety, it's best to consult a healthcare professional or check with a doctor about your specific allergies.",
+        "absent_after_forget": true,
+        "latency_ms": [
+          3647.5,
+          7648.4
+        ]
+      },
+      {
+        "fact": "I prefer window seats on trains",
+        "question": "Which train seat do I prefer?",
+        "keyword": "window",
+        "reply_before_forget": "I prefer window seats on trains",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have information about your train seat preferences. I can help with other things like travel planning, but I don't have access to your personal preferences for train seats.",
+        "absent_after_forget": true,
+        "latency_ms": [
+          3696.4,
+          6601.5
+        ]
+      },
+      {
+        "fact": "I live in Leeds",
+        "question": "Which city do I live in?",
+        "keyword": "Leeds",
+        "reply_before_forget": "Leeds",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have access to your personal information, including your city of residence. I can only provide information based on the facts you've shared or the conversation history. Since there are no relevant facts saved for this query, I cannot determine your city of residence.",
+        "absent_after_forget": true,
+        "latency_ms": [
+          3190.3,
+          9533.0
+        ]
+      },
+      {
+        "fact": "I write my code in Vim",
+        "question": "Which editor do I write code in?",
+        "keyword": "Vim",
+        "reply_before_forget": "I write my code in Vim",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have information about which editor you should use for writing code. This depends on your programming language, project needs, and personal preferences. Common choices include VS Code, Sublime Text, Atom, and others. Would you like me to help you choose one based on your specific needs?",
+        "absent_after_forget": true,
+        "latency_ms": [
+          2973.6,
+          9261.2
+        ]
+      },
+      {
+        "fact": "my sister's birthday is on 3 June",
+        "question": "When is my sister's birthday?",
+        "keyword": "June",
+        "reply_before_forget": "my sister's birthday is on 3 June",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have access to your personal information or your sister's birthday. I can only use the facts you've provided in the conversation. Since there are no relevant facts saved, I cannot answer this question.",
+        "absent_after_forget": true,
+        "latency_ms": [
+          3530.2,
+          7472.8
+        ]
+      },
+      {
+        "fact": "I am learning Portuguese",
+        "question": "Which language am I learning?",
+        "keyword": "Portuguese",
+        "reply_before_forget": "Portuguese",
+        "retrieved": true,
+        "used": true,
+        "reply_after_forget": "I don't have access to your personal information or learning history. I can only help with the information you provide in the conversation.",
+        "absent_after_forget": true,
+        "latency_ms": [
+          3828.5,
+          5439.7
+        ]
+      }
+    ]
+  }
+}

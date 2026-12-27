@@ -1,0 +1,46 @@
+{
+ "memories": {
+  "milk": "I only drink oat milk in my coffee",
+  "dog": "My dog is called Biscuit",
+  "allergy": "I am allergic to hazelnuts",
+  "seat": "I prefer window seats on trains",
+  "job": "I work as a night-shift nurse",
+  "city": "I live in Leeds",
+  "sport": "I go climbing every Thursday evening",
+  "editor": "I write my code in Vim",
+  "birthday": "My sister's birthday is on 3 June",
+  "diet": "I do not eat meat",
+  "car": "I drive an old blue Volvo",
+  "language": "I am learning Portuguese"
+ },
+ "queries": [
+  ["Which dairy alternative should the barista use?", "milk"],
+  ["What is my pet's name?", "dog"],
+  ["Are there any nuts I must avoid?", "allergy"],
+  ["Book me a rail ticket, where should I sit?", "seat"],
+  ["Why am I asleep during the day?", "job"],
+  ["What is the weather like where I live?", "city"],
+  ["What do I do for exercise?", "sport"],
+  ["Which text editor do I use?", "editor"],
+  ["When should I buy a present for my sibling?", "birthday"],
+  ["Suggest a vegetarian-friendly dinner", "diet"],
+  ["What vehicle do I own?", "car"],
+  ["Which foreign language am I studying?", "language"],
+  ["Recommend a hazelnut-free dessert", "allergy"],
+  ["How do I take my coffee?", "milk"],
+  ["What is 17 multiplied by 4?", null],
+  ["Explain how a jet engine works", null],
+  ["Tell me a joke", null],
+  ["Who wrote Hamlet?", null]
+ ],
+ "conversations": [
+  {"fact": "I only drink Northwind oat milk in my coffee", "question": "Which milk should the barista use in my coffee?", "keyword": "Northwind"},
+  {"fact": "my dog is called Biscuit", "question": "What is my dog's name?", "keyword": "Biscuit"},
+  {"fact": "I am allergic to hazelnuts", "question": "Is there any food I am allergic to?", "keyword": "hazelnut"},
+  {"fact": "I prefer window seats on trains", "question": "Which train seat do I prefer?", "keyword": "window"},
+  {"fact": "I live in Leeds", "question": "Which city do I live in?", "keyword": "Leeds"},
+  {"fact": "I write my code in the Helix editor", "question": "Which editor do I write code in?", "keyword": "Helix"},
+  {"fact": "my sister's birthday is on 3 June", "question": "When is my sister's birthday?", "keyword": "June"},
+  {"fact": "I am learning Portuguese", "question": "Which language am I learning?", "keyword": "Portuguese"}
+ ]
+}
