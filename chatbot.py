@@ -76,15 +76,35 @@ class ChatStore(Memory):
             "SELECT role,content FROM messages WHERE scope=? AND session=? ORDER BY id",
             (scope, session))]
 
-    def add_turn(self, scope, session, user_text, reply, memory_ids):
+    def last_message_id(self, scope, session):
+        return self.db.execute("SELECT MAX(id) FROM messages WHERE scope=? AND session=?",
+                               (scope, session)).fetchone()[0]
+
+    def add_turn(self, scope, session, user_text, reply, memory_ids, after=None):
+        """Store one exchange, unless what informed it was forgotten meanwhile.
+
+        `memory_ids` are the facts in the prompt; `after` is the newest history message that
+        was in it (forgetting always removes a session's history from some point to the end).
+
+        The model call takes seconds, so another tab or process can delete a fact while the
+        reply is in flight. Storing that reply would bring the fact back.
+        """
         now = datetime.now(timezone.utc).isoformat()
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")  # no delete can slip in between check and insert
+            if any(not self.db.execute("SELECT 1 FROM memories WHERE scope=? AND id=?",
+                                       (scope, memory_id)).fetchone() for memory_id in memory_ids):
+                return False
+            if after is not None and not self.db.execute("SELECT 1 FROM messages WHERE id=?",
+                                                         (after,)).fetchone():
+                return False
             for role, content in (("user", user_text), ("assistant", reply)):
                 mid = self.db.execute(
                     "INSERT INTO messages(scope,session,role,content,ts) VALUES(?,?,?,?,?)",
                     (scope, session, role, content, now)).lastrowid
                 self.db.executemany("INSERT INTO message_memories VALUES(?,?)",
                                     [(mid, memory_id) for memory_id in memory_ids])
+        return True
 
     def _purge_history(self, scope, memory_ids):
         """Drop every turn from the first one informed by these memories onward.
@@ -143,8 +163,10 @@ class ChatStore(Memory):
             with self.db:
                 for (mid, _), vector in zip(missing, vectors):
                     stored[mid] = array("f", [float(x) for x in vector])
-                    self.db.execute("INSERT OR REPLACE INTO memory_vectors VALUES(?,?,?)",
-                                    (mid, model, stored[mid].tobytes()))
+                    # Skip facts deleted while encoding, or their vector would be orphaned.
+                    self.db.execute("INSERT OR REPLACE INTO memory_vectors SELECT ?,?,?"
+                                    " WHERE EXISTS(SELECT 1 FROM memories WHERE id=?)",
+                                    (mid, model, stored[mid].tobytes(), mid))
         return stored
 
     def search(self, scope, query, top_k=TOP_K, min_score=MIN_SIMILARITY):
@@ -191,7 +213,9 @@ REMEMBER = re.compile(r"^\s*(?:/remember|(?:please\s+)?remember(?:\s+that|\s*:))
 LIST = re.compile(r"^\s*(?:/memories|list (?:my )?memories|what do you remember(?: about me)?)\s*[?.!]*\s*$", re.I)
 CLEAR = re.compile(r"^\s*(?:/clear|clear (?:all )?(?:my )?memor(?:y|ies))(\s+confirm)?\s*[.!]*\s*$", re.I)
 FORGET_ID = re.compile(r"^\s*(?:/forget|forget(?: memory)?)\s+#?(\d+)\s*[.!]*\s*$", re.I)
-FORGET_TEXT = re.compile(r"^\s*(?:/forget|(?:please\s+)?forget)\s+(?:about\s+|that\s+)?(.+?)\s*[.!]*\s*$", re.I | re.S)
+# Trailing punctuation is stripped in code: a lazy group followed by `\s*[.!]*\s*$` takes cubic
+# time on a long run of spaces.
+FORGET_TEXT = re.compile(r"^\s*(?:/forget|(?:please\s+)?forget)\s+(?:about\s+|that\s+)?(.+)$", re.I | re.S)
 
 
 class ChatBot:
@@ -217,6 +241,7 @@ class ChatBot:
             history = self._private.setdefault((user, session), [])
             facts, method = [], "disabled"
         else:
+            last_id = self.store.last_message_id(user, session)  # read before the history
             history = self.store.history(user, session)
             facts, method = self.store.search(user, message)
             facts = self._fit(facts)
@@ -235,8 +260,11 @@ class ChatBot:
             history += [{"role": "user", "content": message},
                         {"role": "assistant", "content": parsed.reply}]
             del history[:-40]
-        else:
-            self.store.add_turn(user, session, message, parsed.reply, result["memory_ids"])
+        elif not self.store.add_turn(user, session, message, parsed.reply, result["memory_ids"],
+                                     after=last_id):
+            return dict(result, type="error", error="memory_forgotten", memory_ids=[],
+                        reply="A memory was deleted while I was replying, so the reply was"
+                              " discarded. Please send your message again.")
         return result
 
     def _fit(self, facts):
@@ -287,7 +315,9 @@ class ChatBot:
             return reply(f"Forgot memory {memory_id}." if done else
                          f"You have no memory {memory_id}.", forgotten=[memory_id] if done else [])
         # Forget by description: only act when exactly one memory matches.
-        found, _ = self.store.search(user, match.group(1)[:1000], min_score=0.35)
+        described = match.group(1).strip()
+        described = described.rstrip(".! \t\r\n") or described
+        found, _ = self.store.search(user, described[:1000], min_score=0.35)
         if len(found) == 1:
             memory_id = found[0][0]
             self.store.forget(user, memory_id)

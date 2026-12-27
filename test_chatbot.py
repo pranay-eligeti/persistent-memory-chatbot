@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 import tempfile
+import time
 import unittest
 from contextlib import closing
 from pathlib import Path
@@ -67,6 +68,48 @@ class MemoryFlowTests(Base):
         self.bot.send("alice", "s", "remember: my dog is brown")
         self.assertEqual(self.bot.send("alice", "s", "forget my dog")["forgotten"], [])
         self.assertEqual(len(self.store.list("alice")), 2)
+
+    def test_forget_while_reply_is_in_flight_does_not_restore_the_fact(self):
+        saved = self.bot.send("alice", "s", "remember that my coffee milk is oat")["saved_id"]
+        scripted = self.llm.generate
+
+        def forgotten_meanwhile(*args, **kwargs):
+            reply = scripted(*args, **kwargs)
+            with closing(connect(self.path)) as other_tab:
+                ChatStore(other_tab, FakeEmbedder()).forget("alice", saved)
+            return reply
+
+        with patch.object(self.llm, "generate", forgotten_meanwhile):
+            result = self.bot.send("alice", "s", "which milk is in my coffee")
+        self.assertEqual(result["error"], "memory_forgotten")
+        self.assertNotIn("oat", result["reply"])
+        self.assertEqual(self.count("messages"), 0)
+        self.assertEqual(self.count("message_memories"), 0)
+        self.assertNotIn(b"oat", self.path.read_bytes())
+
+    def test_history_forgotten_while_reply_is_in_flight(self):
+        saved = self.bot.send("alice", "s", "remember that my coffee milk is oat")["saved_id"]
+        self.bot.send("alice", "s", "which milk is in my coffee")  # history now holds the fact
+        scripted = self.llm.generate
+
+        def forgotten_meanwhile(messages, schema, **kwargs):
+            _, usage = scripted(messages, schema, **kwargs)
+            with closing(connect(self.path)) as other_tab:
+                ChatStore(other_tab, FakeEmbedder()).forget("alice", saved)
+            return schema(reply="as I said, oat"), usage  # repeated from history
+
+        with patch.object(self.llm, "generate", forgotten_meanwhile):
+            result = self.bot.send("alice", "s", "zzz")
+        self.assertEqual(result["memory_ids"], [])
+        self.assertEqual(result["error"], "memory_forgotten")
+        self.assertEqual(self.count("messages"), 0)
+        self.assertNotIn(b"oat", self.path.read_bytes())
+
+    def test_long_whitespace_in_forget_command_is_fast(self):
+        started = time.perf_counter()
+        result = self.bot.send("alice", "s", "forget a" + " " * 1900 + "x")
+        self.assertEqual(result["forgotten"], [])
+        self.assertLess(time.perf_counter() - started, 2)
 
     def test_list_clear_and_duplicate(self):
         self.bot.send("alice", "s", "remember that I like tea")
