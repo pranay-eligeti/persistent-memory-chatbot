@@ -52,7 +52,9 @@ Commands are parsed by code. The model cannot save or delete anything.
   Forgetting a fact deletes, in every session of that user, the chat history from the first
   such turn onward, because later replies may repeat it. SQLite `secure_delete` overwrites
   the removed rows. A reply that was still being generated while one of its facts (or its
-  history) was forgotten is discarded, not stored.
+  history) was forgotten is discarded, not stored. The purge is a database trigger, so it
+  also applies when the older `memory_bot.py` CLI deletes a fact from the chat database (an
+  earlier version left the history behind there).
 - **Isolation.** Every query filters by user; history is also keyed by session.
 - **Context window.** The model runs with 4096 tokens. Input is limited to 3496 (estimated
   at 3 characters per token), facts to about 400, and the oldest turns are dropped first.

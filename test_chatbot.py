@@ -2,6 +2,8 @@
 import json
 import os
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -110,6 +112,30 @@ class MemoryFlowTests(Base):
         result = self.bot.send("alice", "s", "forget a" + " " * 1900 + "x")
         self.assertEqual(result["forgotten"], [])
         self.assertLess(time.perf_counter() - started, 2)
+
+    def test_old_cli_forget_and_clear_also_remove_history_that_repeats_the_fact(self):
+        script = str(Path(__file__).with_name("memory_bot.py"))
+        for command in (["forget", "1"], ["clear", "--confirm"]):
+            with self.subTest(command=command[0]):
+                self.bot.send("alice", "a", "/clear confirm")
+                self.bot.send("bob", "a", "/clear confirm")
+                self.db.execute("DELETE FROM sqlite_sequence WHERE name='memories'")
+                self.db.commit()
+                self.bot.send("alice", "a", "hello there")
+                self.bot.send("alice", "a", "remember that my coffee milk is oat")
+                for session in ("a", "b"):
+                    self.bot.send("alice", session, "which milk is in my coffee")
+                    self.bot.send("alice", session, "zzz")  # later turns may repeat the fact
+                self.bot.send("bob", "a", "hello from bob")
+                subprocess.run([sys.executable, "-B", script, "--db", str(self.path),
+                                "--scope", "alice", *command], check=True, capture_output=True)
+                kept = [m["content"] for m in self.store.history("alice", "a")]
+                self.assertEqual(kept[:1], ["hello there"])
+                self.assertEqual(len(kept), 2)
+                self.assertEqual(self.store.history("alice", "b"), [])
+                self.assertEqual(len(self.store.history("bob", "a")), 2)
+                self.assertEqual(self.count("message_memories"), 0)
+                self.assertNotIn(b"oat", self.path.read_bytes())
 
     def test_list_clear_and_duplicate(self):
         self.bot.send("alice", "s", "remember that I like tea")

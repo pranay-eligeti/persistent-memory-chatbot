@@ -64,6 +64,15 @@ class ChatStore(Memory):
             CREATE INDEX IF NOT EXISTS message_idx ON messages(scope, session, id);
             CREATE TABLE IF NOT EXISTS message_memories(
               message_id INTEGER NOT NULL, memory_id INTEGER NOT NULL);
+            -- Forgetting also removes derived text: in each session, every turn from the
+            -- first one informed by the fact, since later replies may repeat it. A trigger,
+            -- so it holds for every delete path, including the older memory_bot.py CLI.
+            CREATE TRIGGER IF NOT EXISTS memory_purge_history BEFORE DELETE ON memories BEGIN
+              DELETE FROM messages WHERE scope = OLD.scope AND id >= (
+                SELECT MIN(m.id) FROM messages m JOIN message_memories l ON l.message_id = m.id
+                WHERE m.scope = OLD.scope AND m.session = messages.session AND l.memory_id = OLD.id);
+              DELETE FROM message_memories WHERE message_id NOT IN (SELECT id FROM messages);
+            END;
             CREATE TRIGGER IF NOT EXISTS memory_cleanup AFTER DELETE ON memories BEGIN
               DELETE FROM memory_vectors WHERE memory_id = OLD.id;
               DELETE FROM message_memories WHERE memory_id = OLD.id;
@@ -104,36 +113,6 @@ class ChatStore(Memory):
                     (scope, session, role, content, now)).lastrowid
                 self.db.executemany("INSERT INTO message_memories VALUES(?,?)",
                                     [(mid, memory_id) for memory_id in memory_ids])
-        return True
-
-    def _purge_history(self, scope, memory_ids):
-        """Drop every turn from the first one informed by these memories onward.
-
-        Later replies may repeat the fact, so deleting only the linked turn is not enough.
-        """
-        removed = 0
-        for memory_id in memory_ids:
-            starts = self.db.execute(
-                "SELECT m.session, MIN(m.id) FROM messages m JOIN message_memories l"
-                " ON l.message_id=m.id WHERE m.scope=? AND l.memory_id=? GROUP BY m.session",
-                (scope, memory_id)).fetchall()
-            for session, first in starts:
-                removed += self.db.execute(
-                    "DELETE FROM messages WHERE scope=? AND session=? AND id>=?",
-                    (scope, session, first)).rowcount
-        self.db.execute("DELETE FROM message_memories WHERE message_id NOT IN"
-                        " (SELECT id FROM messages)")
-        return removed
-
-    def forget(self, scope, memory_id):
-        check_scope(scope)
-        with self.db:
-            owned = self.db.execute("SELECT 1 FROM memories WHERE scope=? AND id=?",
-                                    (scope, memory_id)).fetchone()
-            if not owned:
-                return False
-            self._purge_history(scope, [memory_id])
-            self.db.execute("DELETE FROM memories WHERE scope=? AND id=?", (scope, memory_id))
         return True
 
     def clear(self, scope):
