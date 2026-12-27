@@ -51,7 +51,8 @@ Commands are parsed by code. The model cannot save or delete anything.
 - **Forgetting removes derived text.** Each turn records which facts were in its prompt.
   Forgetting a fact deletes, in every session of that user, the chat history from the first
   such turn onward, because later replies may repeat it. SQLite `secure_delete` overwrites
-  the removed rows.
+  the removed rows. A reply that was still being generated while one of its facts (or its
+  history) was forgotten is discarded, not stored.
 - **Isolation.** Every query filters by user; history is also keyed by session.
 - **Context window.** The model runs with 4096 tokens. Input is limited to 3496 (estimated
   at 3 characters per token), facts to about 400, and the oldest turns are dropped first.
@@ -104,7 +105,8 @@ tuned on these cases.
 
 ## Limitations
 
-- User names are labels, not authentication. Anyone using the app can pick any name.
+- User names are labels, not authentication. Anyone using the app can pick any name, so
+  `.streamlit/config.toml` makes the UI listen on 127.0.0.1 only.
 - The database is not encrypted. Do not store sensitive data.
 - A fact you typed in ordinary chat before saving it stays in that session's history until
   `/clear confirm`.
